@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1b26;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+    }
+    .drag-bar {
+      height: 28px;
+      background: #24283b;
+      -webkit-app-region: drag;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+    .drag-bar span {
+      color: #c0caf5;
+      font-size: 12px;
+    }
+    .drag-bar button {
+      -webkit-app-region: no-drag;
+      background: transparent;
+      border: none;
+      color: #a9b1d6;
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+    .drag-bar button:hover { color: #7aa2f7; }
+    iframe {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 28px);
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="drag-bar">
+    <span>Chat overlay — arrastra para mover</span>
+    <button type="button" id="closeBtn" title="Cerrar">✕</button>
+  </div>
+  <iframe id="chatFrame" src=""></iframe>
+  <script>
+    const { ipcRenderer } = require('electron');
+    const url = new URLSearchParams(window.location.search).get('url') || '';
+    document.getElementById('chatFrame').src = url;
+    document.getElementById('closeBtn').addEventListener('click', () => ipcRenderer.send('close-chat'));
+  </script>
+</body>
+</html>
